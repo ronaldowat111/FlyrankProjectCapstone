@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · FrankIntern</title>
+  <meta name="description" content="Sign in to FrankIntern with a magic link — no password needed.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="auth">
+    <header class="auth-brand">
+      <svg class="auth-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect width="32" height="32" rx="8" fill="var(--primary)"/>
+        <path d="M11 24V8h11v3.4h-7.1v3.4h6.2v3.3h-6.2V24H11z" fill="#fff"/>
+      </svg>
+      <span class="auth-wordmark">FrankIntern</span>
+    </header>
+
+    <section class="auth-panel" aria-labelledby="auth-title">
+      <div class="auth-intro">
+        <h1 id="auth-title">Sign in</h1>
+        <p class="auth-sub">Enter your details and we’ll email you a sign-in link. No password needed.</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required
+                 placeholder="Frankie Intern" aria-describedby="name-error">
+          <p class="field-error" id="name-error" hidden>Please enter your name.</p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" autocomplete="email" required
+                 inputmode="email" spellcheck="false" placeholder="you@example.com"
+                 aria-describedby="email-error">
+          <p class="field-error" id="email-error" hidden>Please enter a valid email address.</p>
+        </div>
+
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <label for="notifications" id="notifications-label">Product notifications</label>
+            <p class="toggle-hint" id="notifications-hint">Occasional email about new features. No spam, ever.</p>
+          </div>
+          <input type="checkbox" role="switch" class="switch" id="notifications"
+                 name="notifications" checked aria-describedby="notifications-hint">
+        </div>
+
+        <button type="submit" class="submit" id="submit-btn">
+          <span class="submit-label">Continue with email</span>
+          <span class="submit-busy" aria-hidden="true">
+            <svg class="spinner" viewBox="0 0 20 20" focusable="false">
+              <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2.5"
+                      stroke-linecap="round" stroke-dasharray="38" stroke-dashoffset="26"/>
+            </svg>
+            Sending link…
+          </span>
+        </button>
+
+        <p class="auth-note">New here? The same link creates your account.</p>
+      </form>
+
+      <div class="auth-success" id="success" hidden tabindex="-1" aria-labelledby="success-title">
+        <svg class="success-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="24" r="22" fill="var(--accent-soft)"/>
+          <path d="M15 24.5l6.2 6.2L33 18.9" fill="none" stroke="var(--accent)" stroke-width="3.2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2 id="success-title">Check your inbox</h2>
+        <p>We sent a sign-in link to <strong id="success-email"></strong>. It expires in 15 minutes.</p>
+        <p class="auth-note" id="success-notif"></p>
+        <button type="button" class="link-btn" id="try-again">Use a different email</button>
+      </div>
+    </section>
+
+    <p class="auth-live" role="status" aria-live="polite" id="live-region"></p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
